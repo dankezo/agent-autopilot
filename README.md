@@ -8,6 +8,10 @@ Agent Autopilot removes the babysitting from long AI agent sessions in Chrome an
 
 Watch: https://www.youtube.com/watch?v=xP8MlW8Vbc8
 
+## Install
+
+- Chrome / Edge: https://chromewebstore.google.com/detail/ljhojlgcojmjopkblpljepehpkfepnao
+
 ## What it does
 
 - **Auto-Allow permission prompts** - watches supported AI chat tabs for permission cards matching your pattern, opens split buttons such as "Allow once", and picks "Always allow" when the site offers it. Pauses immediately on CAPTCHA or human verification. It never solves one.
