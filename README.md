@@ -2,7 +2,7 @@
 
 Your agent is not slow. It is waiting for you to click Allow. Again.
 
-Agent Autopilot removes the babysitting from long AI agent sessions in Chrome and Edge. You set the rules once. It handles the repetitive prompts, and it stops the moment a human check appears.
+Agent Autopilot removes the babysitting from long AI agent sessions in Chrome, Edge, and Firefox. You set the rules once. It handles the repetitive prompts, and it stops the moment a human check appears.
 
 [![Watch the demo](https://img.youtube.com/vi/xP8MlW8Vbc8/maxresdefault.jpg)](https://www.youtube.com/watch?v=xP8MlW8Vbc8)
 
@@ -11,6 +11,7 @@ Watch: https://www.youtube.com/watch?v=xP8MlW8Vbc8
 ## Install
 
 - Chrome / Edge: https://chromewebstore.google.com/detail/ljhojlgcojmjopkblpljepehpkfepnao
+- Firefox: https://addons.mozilla.org/addon/agent-autopilot/
 
 ## What it does
 
