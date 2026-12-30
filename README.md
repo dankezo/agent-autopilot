@@ -10,16 +10,22 @@ Watch: https://www.youtube.com/watch?v=xP8MlW8Vbc8
 
 ## Install
 
-- Chrome / Edge: https://chromewebstore.google.com/detail/ljhojlgcojmjopkblpljepehpkfepnao
-- Firefox: https://addons.mozilla.org/addon/agent-autopilot/
+Current version: **3.3.3**
+
+- Chrome: https://chromewebstore.google.com/detail/ljhojlgcojmjopkblpljepehpkfepnao
+- Edge: https://microsoftedge.microsoft.com/addons/detail/agent-autopilot/0RDCK9L1XXW9
+- Firefox: https://addons.mozilla.org/en-US/firefox/addon/agent-autopilot/
 
 ## What it does
 
 - **Auto-Allow permission prompts** - watches supported AI chat tabs for permission cards matching your pattern, opens split buttons such as "Allow once", and picks "Always allow" when the site offers it. Pauses immediately on CAPTCHA or human verification. It never solves one.
+- **Email-card auto-approve** (new in 3.3.3) - a separate toggle auto-approves email send and draft cards, independent from command and permission boxes, with multilingual detection. Turn email approval off while keeping command approval on, or the other way around.
 - **Dashed-option steering** - when an agent stalls behind dashed single-choice option boxes, it sends your steering prompt instead of locking you into one option, with cooldowns and per-thread caps.
 - **Keyword and regex auto-replies** - Exact, Contains, and Regular Expression rules, with JSON export and import.
 - **Multi-tab fleet console** - launch batches of agent tabs, watch approval counters and tab health, and broadcast one prompt to every active tab.
 - **Six interface languages** - English, Vietnamese, Chinese, Russian, French, and Spanish.
+
+Supported sites out of the box include Muse, ChatGPT, Claude, Gemini, DeepSeek, Grok, Poe, Perplexity, Copilot, and Manus. Any other site can be enabled per-site from the popup.
 
 ## Privacy
 
@@ -30,6 +36,10 @@ Full policy: https://dankezo.github.io/agent-autopilot/privacy-policy.html
 ## Control
 
 Every automation is a rule you wrote, every rule can be switched off, and the master switch stops everything at once.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
