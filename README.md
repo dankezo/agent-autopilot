@@ -44,3 +44,10 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Development
+
+The extension source is in this repository (plain JavaScript, no build step).
+
+- Chrome / Edge: open `chrome://extensions` (or `edge://extensions`), enable Developer mode, choose "Load unpacked", and select this folder.
+- Firefox: the store build uses a Firefox manifest variant (`background.scripts`, sidebar action, Gecko ID `agent-autopilot@dannyphan.me`). For local testing, load `manifest.json` via `about:debugging` > "Load Temporary Add-on"; the side panel API is Chrome/Edge-only and is guarded at runtime.

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agent Autopilot Console</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <div class="console-shell">
+    <header class="console-header">
+      <div class="brand-area">
+        <img src="../icons/icon-128.png" width="38" height="38" alt="" class="brand-logo">
+        <div>
+          <div class="title-row">
+            <h1 class="console-title" data-i18n="appTitle">Agent Autopilot</h1>
+            <span class="ver-chip">v1.0.0</span>
+          </div>
+          <p class="console-subtitle" data-i18n="appSub">
+            Auto-Allow • Smart Prompt • Multi-Tab Agent Chats
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <select id="lang-select" class="lang-picker" aria-label="Interface Language"></select>
+        <label class="master-pill" for="master-switch">
+          <span id="master-badge" class="status-dot-badge on" data-i18n="statusOn">ACTIVE</span>
+          <input id="master-switch" name="master_enabled" type="checkbox" switch checked>
+        </label>
+      </div>
+    </header>
+
+    <div
+      class="tablist scroller"
+      role="tablist"
+      focusgroup="tablist nomemory"
+      aria-label="Management Console Sections"
+    >
+      <button type="button" role="tab" id="tab-overview" aria-selected="true" focusgroupstart data-i18n="navOverview">
+        Overview &amp; Activity
+      </button>
+      <button type="button" role="tab" id="tab-fleet" aria-selected="false" data-i18n="navFleet">
+        Multi-Tab Fleet &amp; Links
+      </button>
+      <button type="button" role="tab" id="tab-prompts" aria-selected="false" data-i18n="navPrompts">
+        Prompts &amp; Auto-Allow
+      </button>
+      <button type="button" role="tab" id="tab-keywords" aria-selected="false" data-i18n="navKeywords">
+        Keyword Rules &amp; Backup
+      </button>
+    </div>
+
+    <p id="studio-toast" class="toast-banner" role="status" aria-live="polite"></p>
+
+    <main class="panels-stack">
+      <!-- PANEL 1: OVERVIEW & LIVE ACTIVITY -->
+      <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+        <div class="panel-body">
+          <section class="kpi-grid" aria-label="Key Performance Metrics">
+            <div class="kpi-card">
+              <span class="kpi-num green" id="kpi-allow">0</span>
+              <span class="kpi-label" data-i18n="kpiAllow">Permissions Approved</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num blue" id="kpi-prompts">0</span>
+              <span class="kpi-label" data-i18n="kpiPrompts">Auto-Prompts Sent</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num" id="kpi-keywords">0</span>
+              <span class="kpi-label" data-i18n="kpiKeywords">Keyword Replies Sent</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num" id="kpi-fleet">0</span>
+              <span class="kpi-label" data-i18n="kpiFleet">Connected Agent Tabs</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title" data-i18n="recentLogsHeading">Live Activity Stream</h2>
+              <button type="button" id="btn-clear-all-logs" class="btn secondary small" data-i18n="clearHistory">
+                Clear
+              </button>
+            </div>
+            <ul id="event-stream-list" class="compact-list scroller" style="max-height: 440px; overflow-y: auto;"></ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- PANEL 2: MULTI-TAB FLEET & LINKS -->
+      <div role="tabpanel" id="panel-fleet" aria-labelledby="tab-fleet" hidden="until-found">
+        <div class="panel-body">
+          <div class="two-col-layout">
+            <section class="card">
+              <div class="card-head">
+                <h2 id="fleet-form-heading" class="card-title" data-i18n="fleetHeading">
+                  Batch Open &amp; Attach Agent Tab Links
+                </h2>
+                <button type="button" id="btn-refresh-fleet" class="btn secondary small" data-i18n="refreshTabs">
+                  Refresh Tabs
+                </button>
+              </div>
+
+              <form id="form-batch-links" aria-labelledby="fleet-form-heading">
+                <div class="field">
+                  <label for="batch-links-input" data-i18n="quickLinksTitle">Attach &amp; Launch Agent Tab Links</label>
+                  <textarea
+                    id="batch-links-input"
+                    name="batch_links"
+                    rows="3"
+                    data-i18n-placeholder="linksPlaceholder"
+                    placeholder="Paste one or multiple agent chat URLs (one per line)"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  ></textarea>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn primary" data-i18n="launchLinksBtn">Open &amp; Auto-Process</button>
+                  <button type="button" id="btn-scan-all-tabs" class="btn secondary" data-i18n="scanAllBtn">
+                    Scan Agent Tabs
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 id="broadcast-heading" class="card-title" data-i18n="broadcastHeading">
+                Broadcast Message to All Connected Agent Tabs
+              </h2>
+              <form id="form-broadcast" aria-labelledby="broadcast-heading">
+                <div class="field">
+                  <label for="broadcast-text" data-i18n="quickPromptTitle">Prompt</label>
+                  <textarea
+                    id="broadcast-text"
+                    name="broadcast_text"
+                    rows="3"
+                    data-i18n-placeholder="broadcastPlaceholder"
+                    placeholder="Type a prompt to send to every connected agent chat tab..."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn primary" data-i18n="broadcastBtn">Broadcast to All Tabs</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="card">
+            <h2 class="card-title">
+              <span data-i18n="openTabsHeading">Connected Agent Tabs in Browser</span> (<span id="fleet-count">0</span>)
+            </h2>
+            <div id="fleet-list" class="item-list"></div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title">
+              <span data-i18n="savedLinksHeading">Saved Agent Links &amp; Hosts</span> (<span id="saved-links-count">0</span>)
+            </h2>
+            <ul id="saved-links-list" class="compact-list"></ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- PANEL 3: DASHED-OPTION PROMPTS & AUTO-ALLOW SETTINGS -->
+      <div role="tabpanel" id="panel-prompts" aria-labelledby="tab-prompts" hidden="until-found">
+        <div class="panel-body">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2 id="dashed-heading" class="card-title" data-i18n="dashedSectionHeading">
+                Dashed-Border Option Auto-Steering
+              </h2>
+              <p class="hint" data-i18n="dashedDesc">
+                Triggers only when the latest agent reply finishes streaming and shows unanswered dashed option boxes.
+              </p>
+
+              <form id="form-dashed-config" aria-labelledby="dashed-heading">
+                <label class="switch-block" for="opt-dashed-enabled">
+                  <span data-i18n="engDashed">Dashed option boxes → Auto-send steering prompt</span>
+                  <input id="opt-dashed-enabled" name="dashed_enabled" type="checkbox" switch checked>
+                </label>
+
+                <fieldset class="radio-fieldset">
+                  <legend>Response Mode</legend>
+                  <div class="radio-item">
+                    <input type="radio" id="mode-send-prompt" name="dashed_mode" value="send_prompt" checked>
+                    <label for="mode-send-prompt" data-i18n="modeSendPrompt">
+                      Type &amp; send optimal steering prompt (prevents rigid option lock-in)
+                    </label>
+                  </div>
+                  <div class="radio-item">
+                    <input type="radio" id="mode-click-first" name="dashed_mode" value="click_first">
+                    <label for="mode-click-first" data-i18n="modeClickFirst">
+                      Click the first dashed option box directly
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="preset-select" data-i18n="presetLabel">Quick Prompt Preset:</label>
+                  <select id="preset-select" name="preset_id"></select>
+                </div>
+
+                <div class="field">
+                  <label for="dashed-prompt-text" data-i18n="promptEditorLabel">
+                    Steering Prompt Template (supports {{options}} and {{first_option}}):
+                  </label>
+                  <textarea id="dashed-prompt-text" name="dashed_prompt" rows="4"></textarea>
+                </div>
+
+                <div class="grid-two">
+                  <div class="field">
+                    <label for="dashed-settle-ms" data-i18n="settleMsLabel">Stream settle delay (ms):</label>
+                    <input type="text" id="dashed-settle-ms" name="settle_ms" inputmode="numeric" value="1200">
+                  </div>
+                  <div class="field">
+                    <label for="max-replies-min" data-i18n="rateLimitLabel">Anti-loop limit (msgs/min):</label>
+                    <input type="text" id="max-replies-min" name="max_per_min" inputmode="numeric" value="6">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn primary" data-i18n="saveSettingsBtn">Save Settings</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title" data-i18n="allowSectionHeading">Permission Box Auto-Allow Settings</h2>
+              <div class="stack-gap">
+                <label class="switch-block" for="opt-allow-enabled">
+                  <span data-i18n="engAllow">Auto Always-Allow permission boxes</span>
+                  <input id="opt-allow-enabled" type="checkbox" switch checked>
+                </label>
+
+                <label class="switch-block" for="opt-prefer-always">
+                  <span data-i18n="preferAlwaysLabel">Open dropdown arrow next to "Allow once" and choose "Always allow"</span>
+                  <input id="opt-prefer-always" type="checkbox" switch checked>
+                </label>
+
+                <label class="switch-block" for="opt-open-review">
+                  <span data-i18n="autoReviewLabel">Auto-click "Review" banner when requests need review</span>
+                  <input id="opt-open-review" type="checkbox" switch checked>
+                </label>
+
+                <label class="switch-block" for="opt-all-agents">
+                  <span data-i18n="engAllAgents">Auto-run on all matched agent tabs &amp; hosts</span>
+                  <input id="opt-all-agents" type="checkbox" switch checked>
+                </label>
+
+                <label class="switch-block" for="opt-show-hud">
+                  <span data-i18n="showHudLabel">Show floating status pill at bottom-left of agent page</span>
+                  <input id="opt-show-hud" type="checkbox" switch checked>
+                </label>
+
+                <div class="field">
+                  <label for="opt-match-prefix" data-i18n="prefixLabel">
+                    Permission box title pattern (* = wildcard, comma for multiple):
+                  </label>
+                  <input type="text" id="opt-match-prefix" value="Allow * to" autocorrect="off" spellcheck="false">
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: KEYWORD RULES & BACKUP -->
+      <div role="tabpanel" id="panel-keywords" aria-labelledby="tab-keywords" hidden="until-found">
+        <div class="panel-body">
+          <div class="two-col-layout">
+            <section class="card">
+              <h2 id="kw-form-heading" class="card-title" data-i18n="kwSectionHeading">
+                Keyword &amp; Regex Auto-Responder Rules
+              </h2>
+
+              <form id="form-add-keyword" aria-labelledby="kw-form-heading">
+                <div class="grid-two">
+                  <div class="field">
+                    <label for="kw-name" data-i18n="kwNameLabel">Rule Name:</label>
+                    <input type="text" id="kw-name" name="kw_name" required placeholder="e.g. Auto-confirm proceed">
+                  </div>
+                  <div class="field">
+                    <label for="kw-mode" data-i18n="kwModeLabel">Match Mode:</label>
+                    <select id="kw-mode" name="kw_mode">
+                      <option value="contains">Contains text</option>
+                      <option value="exact">Exact match</option>
+                      <option value="regex">Regex (supports {{group1}})</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="kw-pattern" data-i18n="kwPatternLabel">Keyword or Regex Pattern:</label>
+                  <input
+                    type="text"
+                    id="kw-pattern"
+                    name="kw_pattern"
+                    required
+                    placeholder="e.g. which option do you prefer"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                  >
+                </div>
+
+                <div class="field">
+                  <label for="kw-cooldown" data-i18n="kwCooldownLabel">Cooldown (sec):</label>
+                  <input type="text" id="kw-cooldown" name="kw_cooldown" inputmode="numeric" value="15">
+                </div>
+
+                <div class="field">
+                  <label for="kw-reply" data-i18n="kwPayloadLabel">
+                    Reply Message Template (supports {{match}}, {{group1}}):
+                  </label>
+                  <textarea id="kw-reply" name="kw_reply" rows="3" required></textarea>
+                </div>
+
+                <button type="submit" class="btn primary" data-i18n="addRuleBtn">+ Add Rule</button>
+              </form>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title" data-i18n="kwSectionHeading">Active Keyword Rules</h2>
+              <div id="kw-list" class="item-list"></div>
+
+              <hr class="divider">
+              <h3 class="sub-heading" data-i18n="backupHeading">Export &amp; Import Full Configuration</h3>
+              <div class="btn-row">
+                <button type="button" id="btn-export-config" class="btn secondary small" data-i18n="exportBtn">
+                  Export JSON
+                </button>
+                <label for="file-import-config" class="btn secondary small file-label" data-i18n="importBtn">
+                  Import JSON
+                </label>
+                <input type="file" id="file-import-config" accept="application/json" class="visually-hidden">
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Agent Autopilot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon-48.png" width="28" height="28" alt="" class="brand-icon">
+      <div class="brand-text">
+        <h1 class="brand-title" data-i18n="appTitle">Agent Autopilot</h1>
+        <p class="brand-sub" data-i18n="appSub">Auto-Allow • Smart Prompt • Multi-Tab Agent Chats</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <select id="lang-select" class="lang-select" aria-label="Language"></select>
+      <label class="switch-row master-toggle" for="toggle-enabled">
+        <span id="status-badge" class="badge on" data-i18n="statusOn">ACTIVE</span>
+        <input id="toggle-enabled" type="checkbox" switch checked>
+      </label>
+    </div>
+  </header>
+
+  <div class="console-bar">
+    <button type="button" id="btn-open-console" class="btn console-btn">
+      <span>🖥️</span> <span data-i18n="openConsole">Open Full Management Console</span>
+    </button>
+    <button type="button" id="btn-open-sidepanel" class="btn secondary small" title="Side Panel">
+      📌 <span data-i18n="openSidePanel">Side Panel</span>
+    </button>
+  </div>
+
+  <section class="stats-grid" aria-label="Activity Statistics">
+    <div class="stat-card">
+      <span class="stat-value accent" id="stat-approved">0</span>
+      <span class="stat-label" data-i18n="statAllow">Auto-Allow</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value brand-txt" id="stat-prompts">0</span>
+      <span class="stat-label" data-i18n="statPrompt">Prompts</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-tabs">0</span>
+      <span class="stat-label" data-i18n="statTabs">Agent Tabs</span>
+    </div>
+  </section>
+
+  <!-- INLINE QUICK STEERING PROMPT EDITOR -->
+  <section class="panel">
+    <div class="panel-header">
+      <label for="quick-prompt-input" class="section-title" data-i18n="quickPromptTitle">
+        Quick Steering Prompt (Dashed Options &amp; Instant Send)
+      </label>
+      <button type="button" id="btn-reset-prompt-en" class="link-btn" title="Restore clean English default prompt">
+        Reset EN
+      </button>
+    </div>
+    <textarea
+      id="quick-prompt-input"
+      rows="2"
+      placeholder="Proceed immediately with the most optimal and comprehensive approach..."
+    ></textarea>
+    <div class="action-row">
+      <button type="button" id="btn-save-prompt" class="btn primary small" data-i18n="savePrompt">
+        Save Prompt
+      </button>
+      <button type="button" id="btn-send-prompt-now" class="btn secondary small" data-i18n="sendToTabNow">
+        Send to Active Tab
+      </button>
+    </div>
+  </section>
+
+  <!-- 3 CLEAN ENGINE SWITCHES + INLINE PREFIX -->
+  <section class="panel settings-list">
+    <h2 class="section-title" data-i18n="enginesTitle">Automation Engines</h2>
+
+    <label class="switch-row" for="toggle-auto-allow">
+      <span data-i18n="engAllow">Auto Always-Allow command &amp; permission boxes</span>
+      <input id="toggle-auto-allow" type="checkbox" switch checked>
+    </label>
+
+    <label class="switch-row" for="toggle-email-approval">
+      <span>Auto-approve Email send &amp; draft cards</span>
+      <input id="toggle-email-approval" type="checkbox" switch checked>
+    </label>
+
+    <div class="inline-prefix-row">
+      <label for="quick-prefix-input" data-i18n="prefixInlineLabel">Box prefix (* = any agent):</label>
+      <input
+        id="quick-prefix-input"
+        type="text"
+        value="Allow * to"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+      >
+    </div>
+
+    <label class="switch-row" for="toggle-dashed-option">
+      <span data-i18n="engDashed">Dashed option boxes → Auto-send steering prompt</span>
+      <input id="toggle-dashed-option" type="checkbox" switch checked>
+    </label>
+
+    <label class="switch-row" for="toggle-keyword">
+      <span data-i18n="engKeyword">Keyword &amp; Regex chat auto-responder</span>
+      <input id="toggle-keyword" type="checkbox" switch checked>
+    </label>
+
+    <label class="switch-row" for="toggle-all-agents">
+      <span data-i18n="engAllAgents">Auto-run on all matched agent tabs &amp; hosts</span>
+      <input id="toggle-all-agents" type="checkbox" switch checked>
+    </label>
+
+    <label class="switch-row" for="toggle-show-hud">
+      <span data-i18n="engShowHud">Show floating HUD bar (draggable &amp; collapsible)</span>
+      <input id="toggle-show-hud" type="checkbox" switch checked>
+    </label>
+  </section>
+
+  <!-- MULTI-LINK QUICK LAUNCHER -->
+  <section class="panel">
+    <div class="panel-header">
+      <label for="link-input" class="section-title" data-i18n="quickLinksTitle">
+        Attach &amp; Launch Agent Tab Links
+      </label>
+      <button type="button" id="btn-use-current" class="link-btn" data-i18n="addCurrentTab">
+        + Current Tab
+      </button>
+    </div>
+    <textarea
+      id="link-input"
+      rows="2"
+      data-i18n-placeholder="linksPlaceholder"
+      placeholder="Paste one or multiple agent chat URLs (one per line)"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck="false"
+    ></textarea>
+    <div class="action-row">
+      <button type="button" id="btn-open-process" class="btn primary small" data-i18n="launchLinksBtn">
+        Open &amp; Auto-Process
+      </button>
+      <button type="button" id="btn-run-all" class="btn secondary small" data-i18n="scanAllBtn">
+        Scan Agent Tabs
+      </button>
+    </div>
+    <p id="feedback-msg" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
